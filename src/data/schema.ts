@@ -1,7 +1,18 @@
-import foto1 from '../assets/foto1.png';
 import { faqs, knowsAbout, site } from './site';
 
-const portraitUrl = new URL(foto1.src, site.url).href;
+const portraitUrl = `${site.url}/marjorie-cordeiro-advogada-direito-medico-fortaleza.jpg`;
+const portraitId = `${site.url}/#foto`;
+
+const portrait = {
+  '@type': 'ImageObject',
+  '@id': portraitId,
+  url: portraitUrl,
+  contentUrl: portraitUrl,
+  width: 960,
+  height: 1200,
+  caption:
+    'Dra. Marjorie Cordeiro, advogada de Direito Médico e da Saúde em Fortaleza (OAB/CE 29.417)',
+};
 
 const personId = `${site.url}/#person`;
 const practiceId = `${site.url}/#practice`;
@@ -18,13 +29,14 @@ const address = {
 const person = {
   '@type': 'Person',
   '@id': personId,
-  name: site.givenName,
+  name: 'Marjorie Castro Cordeiro',
+  alternateName: 'Dra. Marjorie Cordeiro',
   honorificPrefix: 'Dra.',
   jobTitle: 'Advogada especialista em Direito Médico e da Saúde',
   description:
     'Advogada especialista em Direito Médico e da Saúde e jornalista de formação. Atua na orientação jurídica de pacientes, familiares, médicos e clínicas, com atendimento presencial em Fortaleza e online em todo o Brasil.',
   url: `${site.url}/`,
-  image: portraitUrl,
+  image: portrait,
   email: site.email,
   telephone: site.phoneE164,
   address,
@@ -52,7 +64,7 @@ const practice = {
   name: `${site.name} — ${site.area}`,
   description: site.description,
   url: `${site.url}/`,
-  image: portraitUrl,
+  image: { '@id': portraitId },
   telephone: site.phoneE164,
   email: site.email,
   address,
@@ -103,6 +115,7 @@ export function homeJsonLd() {
         description: site.description,
         isPartOf: { '@id': websiteId },
         about: { '@id': personId },
+        primaryImageOfPage: { '@id': portraitId },
         inLanguage: site.locale,
       },
       person,
@@ -176,6 +189,9 @@ export function llmsTxt() {
     `# ${site.name}`,
     '',
     `> ${site.description}`,
+    '',
+    `Foto oficial: ${portraitUrl}`,
+    `O único site oficial é ${site.url}.`,
     '',
     `${site.name} é advogada especialista em ${site.area} e jornalista de formação, inscrita na ${site.oab}. Atua no encontro entre Direito e Saúde, com orientação jurídica para pacientes, familiares, médicos e clínicas. ${site.attendance}`,
     '',
