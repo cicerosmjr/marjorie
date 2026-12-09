@@ -1,0 +1,72 @@
+---
+interface Item {
+  href: string;
+  title: string;
+  description: string;
+  dateLabel: string;
+  dateTime: string;
+}
+
+interface Props {
+  artigos: Item[];
+}
+
+const { artigos } = Astro.props;
+---
+
+<div
+  class="article-carousel"
+  data-carousel
+  role="region"
+  aria-roledescription="carrossel"
+  aria-label="Artigos, do mais recente ao mais antigo"
+>
+  <div class="article-track" data-carousel-track tabindex="0">
+    {
+      artigos.map((artigo) => (
+        <a class="article-card" href={artigo.href}>
+          <p class="kicker">
+            <time datetime={artigo.dateTime}>{artigo.dateLabel}</time>
+          </p>
+          <h3>{artigo.title}</h3>
+          <p>{artigo.description}</p>
+          <span class="article-card-more">Ler artigo</span>
+        </a>
+      ))
+    }
+  </div>
+  <div class="article-carousel-nav">
+    <button type="button" data-carousel-prev hidden>Artigo anterior</button>
+    <button type="button" data-carousel-next hidden>Próximo artigo</button>
+  </div>
+</div>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const sync = (root: HTMLElement) => {
+    const track = root.querySelector<HTMLElement>('[data-carousel-track]');
+    const prev = root.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+    const next = root.querySelector<HTMLButtonElement>('[data-carousel-next]');
+    if (!track || !prev || !next) return;
+    const overflow = track.scrollWidth - track.clientWidth > 4;
+    prev.hidden = !overflow;
+    next.hidden = !overflow;
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-carousel-track]');
+    if (!track) return;
+    const step = (direction: number) => {
+      const card = track.querySelector<HTMLElement>('.article-card');
+      const styles = getComputedStyle(track);
+      const gap = Number.parseFloat(styles.columnGap || styles.gap) || 0;
+      const width = (card?.getBoundingClientRect().width ?? track.clientWidth) + gap;
+      track.scrollBy({ left: direction * width, behavior: reduceMotion ? 'auto' : 'smooth' });
+    };
+    root.querySelector('[data-carousel-prev]')?.addEventListener('click', () => step(-1));
+    root.querySelector('[data-carousel-next]')?.addEventListener('click', () => step(1));
+    sync(root);
+    window.addEventListener('resize', () => sync(root));
+  });
+</script>

@@ -44,6 +44,7 @@ Orientação preventiva sobre TCLE, prontuários, organização jurídica de cl�
 - [Para médicos](https://marjoriecordeiro.adv.br/#medicos): segurança jurídica para a prática médica
 - [Sobre](https://marjoriecordeiro.adv.br/#sobre): trajetória da Dra. Marjorie Cordeiro
 - [Dúvidas frequentes](https://marjoriecordeiro.adv.br/#faq): perguntas de pacientes e de médicos
+- [Artigos](https://marjoriecordeiro.adv.br/artigos): textos de Marjorie Castro Cordeiro sobre Direito da Saúde
 - [Política de Privacidade](https://marjoriecordeiro.adv.br/politica-de-privacidade): tratamento de dados pessoais. Atualizada em 26 de outubro de 2026.
 
 ## Dúvidas de pacientes e familiares
@@ -181,3 +182,92 @@ Sim. As informações compartilhadas na orientação jurídica são protegidas p
 ### A Dra. Marjorie Cordeiro atende pacientes e médicos. Como isso funciona?
 
 Cada caso é analisado individualmente antes do atendimento, com a verificação das partes envolvidas, para garantir independência profissional e evitar qualquer situação incompatível.
+
+## Artigos
+
+Quando uma pergunta do artigo também está nas dúvidas da home, a resposta é a mesma. O artigo desenvolve a orientação e não troca esse texto.
+
+### Plano de saúde negou exame, tratamento ou cirurgia: o que observar?
+
+Dra. Marjorie Castro Cordeiro explica o que observar quando o plano de saúde nega exame, tratamento ou cirurgia.
+
+- URL: https://marjoriecordeiro.adv.br/artigos/plano-de-saude-negou-exame-tratamento-ou-cirurgia
+- Publicado em: 2026-12-09T18:00:00.000Z
+
+#### O plano de saúde pode negar um tratamento indicado pelo médico?
+
+Pode haver negativa, mas ela precisa ser analisada conforme o motivo apresentado, o contrato, a indicação médica e as regras aplicáveis. A recusa da operadora não significa, por si só, que a cobertura não seja devida.
+
+#### O plano de saúde pode negar uma cirurgia indicada pelo médico?
+
+Depende da justificativa da operadora e das circunstâncias do caso. Questões como cobertura contratual, carência, indicação médica e regras da ANS precisam ser consideradas.
+
+#### O plano de saúde pode negar um exame solicitado pelo médico?
+
+A operadora pode apresentar motivos para a recusa, mas a negativa deve ser justificada. É importante analisar qual exame foi prescrito, a razão clínica e o fundamento utilizado pelo plano.
+
+#### Se o tratamento não estiver no Rol da ANS, não há mais o que fazer?
+
+Não é possível responder apenas com base na ausência do Rol. Existem critérios específicos que precisam ser analisados em conjunto.
+
+#### Preciso entrar na Justiça para resolver uma negativa do plano?
+
+Nem sempre. Dependendo da situação, existem medidas que podem ser avaliadas antes de uma ação judicial. A análise do caso indica qual caminho faz sentido.
+
+#### Preciso ter a negativa por escrito?
+
+Ter uma negativa formal e os protocolos ajuda na análise. Se ainda não estiverem disponíveis, isso não impede o primeiro contato.
+
+### Home care negado: quais documentos podem ser importantes?
+
+Dra. Marjorie Castro Cordeiro explica quais documentos importam diante de uma negativa de home care.
+
+- URL: https://marjoriecordeiro.adv.br/artigos/home-care-negado-quais-documentos
+- Publicado em: 2026-12-09T17:00:00.000Z
+
+#### O plano de saúde pode negar home care mesmo com indicação médica?
+
+A indicação médica é um elemento relevante. Também é necessário avaliar se o atendimento domiciliar substitui uma internação hospitalar, quais cuidados foram prescritos e qual foi a justificativa da operadora.
+
+#### Home care é igual a internação domiciliar?
+
+Não necessariamente. Home care é uma expressão ampla e pode compreender níveis diferentes de assistência.
+
+#### O relatório médico precisa ser detalhado?
+
+Quanto mais claro for sobre a condição do paciente, os cuidados necessários e a justificativa clínica, melhor será a compreensão da situação.
+
+#### O plano pode reduzir horas de enfermagem?
+
+Uma redução pode ocorrer, mas precisa ser analisada dentro do contexto clínico e da justificativa apresentada.
+
+#### Posso procurar orientação sem ter todos os documentos?
+
+Sim. O primeiro contato pode ajudar justamente a identificar o que ainda precisa ser reunido.
+
+### Medicamento de alto custo: quais informações reunir antes de buscar orientação jurídica?
+
+Dra. Marjorie Castro Cordeiro indica quais informações reunir antes da orientação sobre medicamento de alto custo.
+
+- URL: https://marjoriecordeiro.adv.br/artigos/medicamento-de-alto-custo-quais-informacoes
+- Publicado em: 2026-12-09T16:00:00.000Z
+
+#### O plano de saúde pode negar medicamento de alto custo?
+
+A resposta depende do medicamento, da indicação médica, da forma de uso, do contrato e das normas aplicáveis. Uma negativa deve ser analisada individualmente.
+
+#### Como conseguir medicamento de alto custo pelo SUS?
+
+O caminho depende do medicamento, da indicação clínica e da forma como ele é disponibilizado pelo sistema público. Prescrição, relatório médico e documentos do paciente costumam ser importantes para a análise.
+
+#### Medicamento fora da lista do SUS pode ser obtido judicialmente?
+
+Excepcionalmente, sim, desde que preenchidos os requisitos definidos pelo STF para medicamentos não incorporados.
+
+#### A receita médica é suficiente?
+
+Nem sempre. Dependendo da situação, um relatório fundamentado e o histórico dos tratamentos realizados também podem ser necessários.
+
+#### Plano e SUS seguem as mesmas regras?
+
+Não. São sistemas diferentes e a análise jurídica também é diferente.

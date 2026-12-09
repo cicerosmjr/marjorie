@@ -27,6 +27,7 @@ const whatsapp = waLink(site.messages.neutral);
             <a href="/#medicos">Para Médicos</a>
             <a href="/#sobre">Sobre</a>
             <a href="/#faq">FAQ</a>
+            <a href="/artigos">Artigos</a>
             <a href="/#contato">Contato</a>
             <Button variant="whatsapp" href={whatsapp} compact>Fale pelo WhatsApp</Button>
           </nav>
@@ -49,6 +50,14 @@ const whatsapp = waLink(site.messages.neutral);
       if (toggle) toggle.checked = false;
     });
   });
+
+  const path = window.location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+  if (path === '/artigos' || path.startsWith('/artigos/')) {
+    navLinks.forEach((link) => link.classList.remove('is-active'));
+    navLinks.forEach((link) => {
+      if (link.getAttribute('href') === '/artigos') link.classList.add('is-active');
+    });
+  }
 
   const byId = new Map<string, HTMLAnchorElement>();
   navLinks.forEach((link) => {

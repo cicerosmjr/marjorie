@@ -3,19 +3,21 @@ import foto1 from '../assets/foto1.png';
 import foto2 from '../assets/foto2.png';
 import foto3 from '../assets/foto3.png';
 import foto4 from '../assets/foto4.png';
+import ArticleCarousel from '../components/ArticleCarousel.astro';
 import Button from '../components/Button.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Icon from '../components/Icon.astro';
 import Mark from '../components/Mark.astro';
 import Portrait from '../components/Portrait.astro';
 import Base from '../layouts/Base.astro';
+import { articleHref, formatDate, getArtigos } from '../lib/artigos';
+import { faqs } from '../data/faqs';
 import { homeJsonLd, serializeLd } from '../data/schema';
 import {
   contactSteps,
   credentials,
   doctorFronts,
   doctorTags,
-  faqs,
   methodSteps,
   patientFronts,
   patientTags,
@@ -30,6 +32,7 @@ const otherPatientFaqs = patientFaqs.filter((item) => !item.priority);
 const patientFaqItems = [...priorityFaqs, ...otherPatientFaqs];
 const doctorFaqs = faqs.filter((item) => item.audience === 'medicos');
 const jsonLd = serializeLd(homeJsonLd());
+const artigos = await getArtigos();
 const heroSizes = '(min-width: 900px) 34vw, 92vw';
 const phraseMark = 'decisões';
 const phraseAt = site.phrase.indexOf(phraseMark);
@@ -323,6 +326,32 @@ const photoSizes = '(min-width: 900px) 36vw, 92vw';
             }
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white" id="artigos" aria-labelledby="titulo-artigos">
+    <div class="wrap">
+      <p class="eyebrow">Artigos</p>
+      <h2 id="titulo-artigos" data-reveal>
+        <Mark text="Artigos para entender a situação antes de decidir." word="decidir" />
+      </h2>
+      <p class="intro">
+        Textos da Dra. Marjorie Castro Cordeiro sobre negativas de plano, home care e medicamentos, do mais recente ao mais antigo.
+      </p>
+      <div data-reveal>
+        <ArticleCarousel
+          artigos={artigos.map(({ entry }) => ({
+            href: articleHref(entry.id),
+            title: entry.data.title,
+            description: entry.data.description,
+            dateLabel: formatDate(entry.data.pubDate),
+            dateTime: entry.data.pubDate.toISOString(),
+          }))}
+        />
+      </div>
+      <div class="actions">
+        <Button variant="link" href="/artigos">Ver todos os artigos</Button>
       </div>
     </div>
   </section>

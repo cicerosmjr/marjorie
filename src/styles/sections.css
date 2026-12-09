@@ -578,6 +578,210 @@ h3 em {
   }
 }
 
+.article-wrap {
+  width: min(42rem, calc(100% - var(--gutter) * 2));
+}
+
+.article {
+  padding: var(--space-8) 0 var(--space-9);
+}
+
+.article h1 {
+  font-size: clamp(2rem, 1.4rem + 1.8vw, 2.8rem);
+  line-height: 1.15;
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  list-style: none;
+  color: var(--brass-ink);
+  font-size: var(--text-sm);
+}
+
+.crumbs li:not(:last-child)::after {
+  content: "/";
+  margin-left: 0.5rem;
+  color: var(--mist);
+}
+
+.crumbs a {
+  color: var(--petroleum);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.18em;
+}
+
+.article-byline {
+  margin-bottom: var(--space-3);
+  color: var(--petroleum);
+  font-weight: 600;
+}
+
+.article-note {
+  margin-bottom: var(--space-6);
+  color: var(--brass-ink);
+  font-size: var(--text-sm);
+}
+
+.article-body h2,
+.article-faq h2,
+.article-more h2 {
+  margin-top: var(--space-7);
+}
+
+.article-body h2:first-child {
+  margin-top: 0;
+}
+
+.article-body ul,
+.article-more ul,
+.article-list {
+  padding-left: 1.15rem;
+}
+
+.article-body li + li,
+.article-more li + li,
+.article-list li + li {
+  margin-top: var(--space-2);
+}
+
+.article-list {
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.article-list li + li {
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line);
+}
+
+.article-list h2 {
+  margin-top: 0;
+  font-size: clamp(1.45rem, 1.2rem + 0.7vw, 1.85rem);
+}
+
+.article-list h2 a,
+.article-more a {
+  color: var(--petroleum);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.16em;
+}
+
+.article-faq h3 {
+  margin-top: var(--space-5);
+}
+
+.article-sign {
+  margin-top: var(--space-7);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line);
+}
+
+.article-sign .signature {
+  color: var(--petroleum);
+  font-family: var(--serif);
+  font-size: 1.35rem;
+}
+
+.article-carousel {
+  margin-top: var(--space-5);
+}
+
+.article-track {
+  display: flex;
+  gap: var(--space-4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: var(--space-2);
+}
+
+.article-card {
+  display: flex;
+  flex: 0 0 100%;
+  flex-direction: column;
+  scroll-snap-align: start;
+  padding: var(--space-5);
+  background: var(--offwhite);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: inherit;
+  text-decoration: none;
+}
+
+.article-card h3 {
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 1.1rem + 0.4vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.article-card p:last-of-type {
+  flex: 1;
+}
+
+.article-card-more {
+  display: inline-flex;
+  margin-top: var(--space-4);
+  color: var(--petroleum);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.article-card-more::after {
+  content: " →";
+}
+
+.article-carousel-nav {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.article-carousel-nav:not(:has(button:not([hidden]))) {
+  display: none;
+}
+
+.article-carousel-nav button {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--petroleum);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.article-carousel-nav button:hover {
+  border-color: var(--petroleum);
+}
+
+#artigos .intro {
+  max-width: 40rem;
+}
+
+@media (min-width: 768px) {
+  .article-card {
+    flex-basis: calc((100% - var(--space-4)) / 2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .article-card {
+    flex-basis: calc((100% - 2 * var(--space-4)) / 3);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal],
   .js [data-reveal].is-in {
@@ -596,5 +800,9 @@ h3 em {
   .card::before,
   .wa-float {
     transition: none;
+  }
+
+  .article-track {
+    scroll-behavior: auto;
   }
 }

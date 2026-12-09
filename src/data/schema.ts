@@ -1,4 +1,5 @@
-import { faqs, knowsAbout, site } from './site';
+import { faqs } from './faqs';
+import { knowsAbout, site } from './site';
 
 const portraitUrl = `${site.url}/marjorie-cordeiro-advogada-direito-medico-fortaleza.jpg`;
 const portraitId = `${site.url}/#foto`;
@@ -29,7 +30,7 @@ const address = {
 const person = {
   '@type': 'Person',
   '@id': personId,
-  name: 'Marjorie Castro Cordeiro',
+  name: site.legalName,
   alternateName: 'Dra. Marjorie Cordeiro',
   honorificPrefix: 'Dra.',
   jobTitle: 'Advogada especialista em Direito Médico e da Saúde',
@@ -178,11 +179,153 @@ export function privacyJsonLd() {
   };
 }
 
+const blogId = `${site.url}/artigos#blog`;
+const blogUrl = `${site.url}/artigos`;
+
+export type ArticleLd = {
+  slug: string;
+  title: string;
+  description: string;
+  pubDate: Date;
+  updatedDate?: Date;
+  about?: string[];
+  faqs?: { question: string; answer: string }[];
+};
+
+export function articleJsonLd(input: ArticleLd) {
+  const url = `${site.url}/artigos/${input.slug}`;
+  const posting: Record<string, unknown> = {
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    headline: input.title,
+    description: input.description,
+    datePublished: input.pubDate.toISOString(),
+    mainEntityOfPage: url,
+    inLanguage: site.locale,
+    image: portraitUrl,
+    about: (input.about ?? []).map((name) => ({ '@type': 'Thing', name })),
+    author: { '@id': personId },
+    publisher: { '@id': personId },
+    isPartOf: { '@id': blogId },
+    url,
+  };
+  if (input.updatedDate) posting.dateModified = input.updatedDate.toISOString();
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: input.title,
+        description: input.description,
+        isPartOf: { '@id': websiteId },
+        about: { '@id': personId },
+        inLanguage: site.locale,
+        mainEntity: { '@id': `${url}#article` },
+      },
+      blogNode(),
+      posting,
+      breadcrumb([
+        { name: 'Início', item: `${site.url}/` },
+        { name: 'Artigos', item: blogUrl },
+        { name: input.title, item: url },
+      ]),
+      {
+        '@type': 'FAQPage',
+        '@id': `${url}#faq`,
+        url,
+        isPartOf: { '@id': `${url}#webpage` },
+        inLanguage: site.locale,
+        mainEntity: (input.faqs ?? []).map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: { '@type': 'Answer', text: item.answer },
+        })),
+      },
+      person,
+    ],
+  };
+}
+
+export function blogJsonLd(posts: ArticleLd[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        ...blogNode(),
+        description:
+          'Textos da Dra. Marjorie Castro Cordeiro sobre negativas de plano de saúde, home care e medicamentos de alto custo.',
+        author: { '@id': personId },
+        blogPost: posts.map((post) => ({ '@id': `${site.url}/artigos/${post.slug}#article` })),
+      },
+      ...posts.map((post) => {
+        const url = `${site.url}/artigos/${post.slug}`;
+        const posting: Record<string, unknown> = {
+          '@type': 'BlogPosting',
+          '@id': `${url}#article`,
+          headline: post.title,
+          description: post.description,
+          datePublished: post.pubDate.toISOString(),
+          mainEntityOfPage: url,
+          inLanguage: site.locale,
+          image: portraitUrl,
+          author: { '@id': personId },
+          publisher: { '@id': personId },
+          isPartOf: { '@id': blogId },
+          url,
+        };
+        if (post.updatedDate) posting.dateModified = post.updatedDate.toISOString();
+        return posting;
+      }),
+      breadcrumb([
+        { name: 'Início', item: `${site.url}/` },
+        { name: 'Artigos', item: blogUrl },
+      ]),
+      person,
+    ],
+  };
+}
+
+function blogNode() {
+  return {
+    '@type': 'Blog',
+    '@id': blogId,
+    url: blogUrl,
+    name: `Artigos | ${site.name}`,
+    isPartOf: { '@id': websiteId },
+    publisher: { '@id': personId },
+    inLanguage: site.locale,
+  };
+}
+
+function breadcrumb(items: { name: string; item: string }[]) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((entry, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: entry.name,
+      item: entry.item,
+    })),
+  };
+}
+
 export function serializeLd(data: unknown) {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 
-export function llmsTxt() {
+export type LlmsArticle = {
+  id: string;
+  title: string;
+  description: string;
+  pubDate: Date;
+  updatedDate?: Date;
+  faqs: { question: string; answer: string }[];
+};
+
+export function llmsTxt(artigos: LlmsArticle[] = []) {
   const patientFaqs = faqs.filter((item) => item.audience === 'pacientes');
   const doctorFaqs = faqs.filter((item) => item.audience === 'medicos');
   const blocks = [
@@ -232,6 +375,7 @@ export function llmsTxt() {
     `- [Para médicos](${site.url}/#medicos): segurança jurídica para a prática médica`,
     `- [Sobre](${site.url}/#sobre): trajetória da Dra. Marjorie Cordeiro`,
     `- [Dúvidas frequentes](${site.url}/#faq): perguntas de pacientes e de médicos`,
+    `- [Artigos](${blogUrl}): textos de ${site.legalName} sobre Direito da Saúde`,
     `- [Política de Privacidade](${site.url}/politica-de-privacidade): tratamento de dados pessoais. Atualizada em ${site.privacyUpdated}.`,
     '',
     '## Dúvidas de pacientes e familiares',
@@ -240,6 +384,21 @@ export function llmsTxt() {
     '## Dúvidas de médicos e clínicas',
     '',
     ...faqLines(doctorFaqs),
+    '## Artigos',
+    '',
+    'Quando uma pergunta do artigo também está nas dúvidas da home, a resposta é a mesma. O artigo desenvolve a orientação e não troca esse texto.',
+    '',
+    ...artigos.flatMap((article) => [
+      `### ${article.title}`,
+      '',
+      article.description,
+      '',
+      `- URL: ${site.url}/artigos/${article.id}`,
+      `- Publicado em: ${article.pubDate.toISOString()}`,
+      ...(article.updatedDate ? [`- Atualizado em: ${article.updatedDate.toISOString()}`] : []),
+      '',
+      ...article.faqs.flatMap((item) => [`#### ${item.question}`, '', item.answer, '']),
+    ]),
   ];
   return `${blocks.join('\n').trim()}\n`;
 }
