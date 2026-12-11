@@ -627,6 +627,13 @@ h3 em {
   font-size: var(--text-sm);
 }
 
+.article-body p,
+.article-body li,
+.article-faq p {
+  text-align: justify;
+  hyphens: auto;
+}
+
 .article-body h2,
 .article-faq h2,
 .article-more h2 {
